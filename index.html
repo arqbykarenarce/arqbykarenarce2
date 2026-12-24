@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--soft:#f0f0ef;--ink:#141414;--mut:#686868;--line:#dcdcda;--dark:#1b1b1b;--acc:#8ab7c0;--nav:68px}
+:root{--bg:#fafaf8;--soft:#eef3f3;--ink:#16242a;--mut:#5f6d72;--line:#d6dfe0;--dark:#2c444c;--brand:#3f6a74;--acc:#8ab7c0;--nav:68px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
 body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.65}
@@ -24,8 +24,8 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 .tag b{font-weight:500;color:var(--ink)}
 .tag::after{content:"";width:48px;height:1px;background:currentColor;opacity:.5}
 .lead{max-width:640px;color:var(--mut);margin-top:16px}
-.btn{display:inline-block;padding:13px 26px;border-radius:6px;background:var(--ink);color:#fff;font:500 .9rem 'Poppins',sans-serif;border:1px solid var(--ink);cursor:pointer;transition:.2s}
-.btn:hover{background:#000}
+.btn{display:inline-block;padding:13px 26px;border-radius:6px;background:var(--brand);color:#fff;font:500 .9rem 'Poppins',sans-serif;border:1px solid var(--brand);cursor:pointer;transition:.2s}
+.btn:hover{background:#2c4f58}
 .btn.w{background:#fff;color:var(--ink);border-color:#fff}
 .btn.o{background:transparent;color:inherit;border-color:currentColor}
 .ph{background:linear-gradient(135deg,#cdcdcb,#a9a9a7);position:relative;overflow:hidden}
@@ -34,7 +34,7 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 .dark .tag,.dark .lead{color:#aaa}.dark .tag b{color:#fff}
 
 /* NAV: siempre visible y traslúcido */
-.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;background:rgba(18,18,18,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;background:rgba(36,60,68,.55);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
 .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .nav img{height:30px}
 .links{display:flex;gap:26px;font-size:.85rem}
@@ -45,9 +45,9 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem)}
 .burger{display:none;background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
 
 /* HERO */
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;background:#262626;padding-top:var(--nav)}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.85) 0%,rgba(10,10,10,.45) 60%,rgba(10,10,10,.2) 100%)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(135deg,#2c444c,#3f6a74);padding-top:var(--nav);border-radius:0 0 40px 40px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,38,45,.80) 0%,rgba(18,38,45,.52) 55%,rgba(18,38,45,.30) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px;padding-top:60px}
 .hero h1{font-size:clamp(2.4rem,6.4vw,5.2rem);max-width:13ch;margin-bottom:20px}
 .hero p.sub{max-width:520px;font-size:1.05rem;color:#e4e4e4}
@@ -144,7 +144,7 @@ details p{margin-top:10px;color:var(--mut);font-size:.93rem}
 .cta{text-align:center}
 .cta h2{max-width:720px;margin:0 auto 18px}
 .cta .lead{margin:0 auto 32px}
-footer{background:#111;color:#aaa;padding:40px 0;font-size:.82rem}
+footer{background:#1e3138;color:#aaa;padding:40px 0;font-size:.82rem}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 footer img{height:32px}
 .fab{position:fixed;right:20px;bottom:20px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.3)}
@@ -153,7 +153,7 @@ footer img{height:32px}
  section{padding:72px 0}
  .links,.soc{display:none}
  .burger{display:block}
- .links.open{display:flex;flex-direction:column;position:absolute;top:var(--nav);left:0;right:0;padding:20px 28px;background:rgba(18,18,18,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .links.open{display:flex;flex-direction:column;position:absolute;top:var(--nav);left:0;right:0;padding:20px 28px;background:rgba(36,60,68,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
  .nav .btn{display:none}
  .pick,.sum .wrap,.diff{grid-template-columns:1fr}
  .sum .wrap{grid-template-columns:1fr 1fr}
@@ -162,6 +162,65 @@ footer img{height:32px}
  .grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){.grid{grid-template-columns:1fr}.sum .wrap{grid-template-columns:1fr}}
+
+/* ===== AJUSTES v3 ===== */
+h1 em{font-style:normal;color:var(--acc);font-weight:500}
+.hero h1{font-weight:300;max-width:15ch}
+.pick a,.diff div,.cols div,.g,.about .ph,.urb .ph,.warn{border-radius:18px}
+.pick a{background:rgba(255,255,255,.10)}
+#servicios{background:var(--soft)}
+.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;margin-top:36px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(44,68,76,.08)}
+.svc.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.svc .ph{aspect-ratio:16/9;border-radius:16px}
+.svc h3{font-size:1.6rem;margin-bottom:8px}
+.svc p{font-size:.93rem}
+.svc ul{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin:14px 0 18px}
+.svc li{font-size:.84rem;padding:8px 0 8px 22px;line-height:1.45}
+.svc li::before{top:17px;width:10px;background:var(--brand)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.buy .price{margin:0;line-height:1.4}
+.warn{background:#fff;border:1px solid var(--line)}
+/* proceso: carrusel */
+.marq{overflow:hidden;margin-top:34px;padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:20px;width:max-content;animation:slide 45s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 10px))}}
+.pc{width:300px;flex:none;padding:28px 26px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);transition:transform .3s,background .3s,border-color .3s}
+.pc:hover{transform:translateY(-10px);background:rgba(255,255,255,.14);border-color:var(--acc)}
+.pc .ico{width:56px;height:56px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;margin-bottom:18px;transition:.3s}
+.pc .ico svg{width:26px;height:26px}
+.pc:hover .ico{background:var(--acc);color:var(--dark);transform:rotate(-8deg) scale(1.08)}
+.pc small{display:block;font-size:.75rem;letter-spacing:.12em;color:#9fb6bb}
+.pc h3{font-size:1.1rem;margin:4px 0 8px}.pc p{font-size:.88rem;color:#c3d1d4}
+.flow2{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start}
+.flow2 .pay3{margin:0}
+.dark .pay3 div,.dark .facts p{border-color:#4d6770}
+@media(max-width:920px){
+ .svc,.svc.rev,.flow2{grid-template-columns:1fr;gap:22px}
+ .svc.rev .ph{order:0}.svc ul{grid-template-columns:1fr}
+ .pc{width:260px}.hero{border-radius:0 0 24px 24px}
+}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.marq{overflow-x:auto}}
+
+/* ===== HOME ESTILO EDITORIAL ===== */
+.hero{border-radius:0}
+.hero::after{background:linear-gradient(180deg,rgba(18,38,45,.55) 0%,rgba(18,38,45,.22) 38%,rgba(18,38,45,.78) 100%),linear-gradient(90deg,rgba(18,38,45,.35),transparent 70%)}
+.hero .wrap{display:flex;flex-direction:column;min-height:100vh;padding-top:calc(var(--nav) + 5vh);padding-bottom:40px}
+.hero h1{font-size:clamp(2.3rem,7.4vw,6.6rem);font-weight:300;text-transform:uppercase;letter-spacing:-.015em;line-height:1.02;max-width:none;margin-bottom:26px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero h1 span{display:block}
+.hero h1 span:nth-child(2){padding-left:8%}.hero h1 span:nth-child(3){padding-left:17%}
+.hero .sub{font-size:.95rem;max-width:400px;margin:0 0 22px auto;text-align:left}
+.pill{align-self:flex-end;border-radius:99px;padding:12px 34px;margin-bottom:0}
+.pick{margin-top:auto;padding-top:40px}
+/* menú más visible, con hover */
+.nav{background:rgba(36,60,68,.5);transition:background .3s}
+.nav.scrolled{background:rgba(36,60,68,.82)}
+.links{gap:4px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.links a{padding:9px 15px;border-radius:99px;opacity:1;color:#fff;transition:background .25s,color .25s,transform .25s}
+.links a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.links a.on{background:#fff;color:var(--ink)}
+.nav .soc a{transition:color .2s}.nav .soc a:hover{color:var(--acc)}
+@media(max-width:920px){.hero h1 span:nth-child(2){padding-left:4%}.hero h1 span:nth-child(3){padding-left:8%}.hero .sub{margin-left:0}.pill{align-self:flex-start;margin-bottom:8px}.links a{padding:12px 6px}}
 </style>
 </head>
 <body>
@@ -185,8 +244,9 @@ footer img{height:32px}
 <header class="hero" id="inicio">
   <img src="images/hero.jpg" alt="" onerror="this.remove()">
   <div class="wrap">
-    <h1>Diseño que se ve bien y se vive bien</h1>
+    <h1><span>Diseño que se ve</span><span>bien <em>y se vive</em></span><span><em>bien</em></span></h1>
     <p class="sub">Arquitectura y diseño interior 100% remoto, a nivel nacional e internacional. Proyectos personalizados, con planos, dimensiones y productos reales.</p>
+    <a class="btn w pill wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">Escríbeme</a>
     <div class="pick">
       <a href="#servicios"><small>01 · Para ti</small><strong>Diseño arquitectónico</strong><span>Tengo un lote o una idea de proyecto →</span></a>
       <a href="#servicios"><small>02 · Para ti</small><strong>Diseño interior</strong><span>Quiero transformar un espacio →</span></a>
@@ -214,7 +274,7 @@ footer img{height:32px}
 
     <div class="svc">
       <div class="ph"><img src="images/servicio-arquitectonico.jpg" alt="" onerror="this.remove()"></div>
-      <div>
+      <div class="body">
         <h3>Diseño arquitectónico</h3>
         <p>Para quien tiene un lote, una propiedad o una idea y necesita la mejor solución posible: vivienda, proyectos comerciales y otras tipologías.</p>
         <ul>
@@ -223,14 +283,14 @@ footer img{height:32px}
           <li>Modelo 3D y renders</li>
           <li>Documentación técnica según el alcance</li>
         </ul>
-        <p class="price">Cotización según alcance · [Valor desde: COP / USD]</p>
-        <a class="btn wa" data-msg="Hola Karen, me interesa el servicio de Diseño arquitectónico. Quisiera cotizar mi proyecto." href="#">Cotizar por WhatsApp</a>
+        <div class="buy"><span class="price">Cotización según alcance<br>[Valor desde: COP / USD]</span>
+        <a class="btn wa" data-msg="Hola Karen, me interesa el servicio de Diseño arquitectónico. Quisiera cotizar mi proyecto." href="#">Cotizar por WhatsApp</a></div>
       </div>
     </div>
 
     <div class="svc rev">
       <div class="ph"><img src="images/servicio-interior.jpg" alt="" onerror="this.remove()"></div>
-      <div>
+      <div class="body">
         <h3>Diseño interior</h3>
         <p>Se contrata por espacio: sala, habitación, cocina, baño, estudio, terraza u otro. Para varios espacios o vivienda integral, cotización personalizada.</p>
         <ul>
@@ -239,8 +299,8 @@ footer img{height:32px}
           <li>Modelo 3D, renders y planos con dimensiones</li>
           <li>Lista de compras con referencias reales</li>
         </ul>
-        <p class="price">Por espacio · [Valor desde: COP / USD]</p>
-        <a class="btn wa" data-msg="Hola Karen, me interesa el servicio de Diseño interior. Quisiera cotizar mi espacio." href="#">Cotizar por WhatsApp</a>
+        <div class="buy"><span class="price">Por espacio<br>[Valor desde: COP / USD]</span>
+        <a class="btn wa" data-msg="Hola Karen, me interesa el servicio de Diseño interior. Quisiera cotizar mi espacio." href="#">Cotizar por WhatsApp</a></div>
       </div>
     </div>
 
@@ -253,26 +313,20 @@ footer img{height:32px}
   <div class="wrap">
     <p class="tag"><b>02</b> Proceso y pagos</p>
     <h2>Cómo trabajamos juntos</h2>
-    <div class="flow">
-      <ol class="tl">
-        <li><b>Defines el servicio y el alcance</b><span>Me escribes por WhatsApp y lo aclaramos.</span></li>
-        <li><b>Envías tu información</b><span>Planos, fotografías, medidas y materiales disponibles, con el anticipo del 30%.</span></li>
-        <li><b>Primer meet virtual</b><span>Ideas, gustos, perspectivas y elementos clave de la propuesta.</span></li>
-        <li><b>Primer avance y aprobación</b><span>Con el segundo 30% se desarrollan los ajustes y detalles.</span></li>
-        <li><b>Entrega final</b><span>Con el 40% restante recibes planos, renders, lista de compras y demás elementos.</span></li>
-      </ol>
-      <div>
-        <div class="pay3">
-          <div><big>30%</big><span>Anticipo</span></div>
-          <div><big>30%</big><span>Tras el primer avance</span></div>
-          <div><big>40%</big><span>Al entregar</span></div>
-        </div>
-        <div class="facts">
-          <p><b>Colombia:</b> valores en COP, pago por transferencia con llaves Bre-B desde cualquier banco.</p>
-          <p><b>Exterior:</b> valores en USD, pago por PayPal.</p>
-          <p><b>Plazo:</b> entre 7 y 15 días hábiles según el alcance.</p>
-          <p>La información de pago se envía por WhatsApp.</p>
-        </div>
+    </div>
+  <div class="marq"><div class="track" id="track"><article class="pc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><small>01</small><h3>Defines el servicio y el alcance</h3><p>Me escribes por WhatsApp y lo aclaramos.</p></article><article class="pc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><small>02</small><h3>Envías tu información</h3><p>Planos, fotografías, medidas y materiales disponibles, con el anticipo del 30%.</p></article><article class="pc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><small>03</small><h3>Primer meet virtual</h3><p>Ideas, gustos, perspectivas y elementos clave de la propuesta.</p></article><article class="pc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><small>04</small><h3>Primer avance y aprobación</h3><p>Con el segundo 30% se desarrollan los ajustes y detalles.</p></article><article class="pc"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><small>05</small><h3>Entrega final</h3><p>Con el 40% restante recibes planos, renders, lista de compras y demás elementos.</p></article></div></div>
+  <div class="wrap">
+    <div class="flow2">
+      <div class="pay3">
+        <div><big>30%</big><span>Anticipo</span></div>
+        <div><big>30%</big><span>Tras el primer avance</span></div>
+        <div><big>40%</big><span>Al entregar</span></div>
+      </div>
+      <div class="facts">
+        <p><b>Colombia:</b> valores en COP, pago por transferencia con llaves Bre-B desde cualquier banco.</p>
+        <p><b>Exterior:</b> valores en USD, pago por PayPal.</p>
+        <p><b>Plazo:</b> entre 7 y 15 días hábiles según el alcance.</p>
+        <p>La información de pago se envía por WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -404,6 +458,8 @@ document.getElementById("bg").onclick=()=>L.classList.toggle("open");
 L.querySelectorAll("a").forEach(a=>a.onclick=()=>L.classList.remove("open"));
 const secs=[...L.querySelectorAll("a")].map(a=>[a,document.querySelector(a.getAttribute("href"))]);
 addEventListener("scroll",()=>{let c=null;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<140)c=a});secs.forEach(([a])=>a.classList.toggle("on",a===c))},{passive:true});
+const nv=document.querySelector(".nav");addEventListener("scroll",()=>nv.classList.toggle("scrolled",scrollY>40),{passive:true});
+const tk=document.getElementById("track");tk.innerHTML+=tk.innerHTML;
 document.getElementById("y").textContent=new Date().getFullYear();
 </script>
 </body>
