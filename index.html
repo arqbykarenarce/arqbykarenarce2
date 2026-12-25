@@ -345,13 +345,13 @@ body{-webkit-tap-highlight-color:transparent}
 <!-- MENÚ TRASLÚCIDO FIJO -->
 <div class="nav">
   <div class="wrap">
-    <a href="#inicio"><img src="images/BYKARENARCE.png" alt="Arquitectura By Karen Arce"></a>
+    <a href="#inicio"><img src="BYKARENARCE.png" alt="Arquitectura By Karen Arce"></a>
     <nav class="links" id="links">
       <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#proyectos">Proyectos</a><a href="#sobre-mi">Sobre mí</a><a href="#faq">Preguntas</a>
     </nav>
     <div class="right">
       <div class="soc"><a href="https://instagram.com/arq.bykarenarce" target="_blank" rel="noopener">@arq.bykarenarce</a><a href="https://tiktok.com/@art.bykarenarce" target="_blank" rel="noopener">TikTok</a></div>
-      <a class="btn w wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">WhatsApp</a>
+      <a class="btn w" href="https://www.instagram.com/arq.bykarenarce/" target="_blank" rel="noopener">Escríbeme</a>
       <button class="burger" id="bg" aria-label="Menú">☰</button>
     </div>
   </div>
@@ -361,12 +361,12 @@ body{-webkit-tap-highlight-color:transparent}
 <header class="hero" id="inicio">
   <div class="hero-img">
     <img src="7.png" alt="" onerror="this.remove()">
-    <div class="wrap"><h1><span>El diseño requiere</span><span>claridad<em>y orden</em></span><span><em>bien</em></span></h1></div>
+    <div class="wrap"><h1><span>Diseño que se ve</span><span>bien <em>y se vive</em></span><span><em>bien</em></span></h1></div>
   </div>
   <div class="hero-info">
     <div class="wrap">
       <p class="sub">Arquitectura y diseño interior 100% remoto, a nivel nacional e internacional. Proyectos personalizados, con planos, dimensiones y productos reales.</p>
-      <div class="hbtns"><a class="btn w pill wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">Escríbeme</a><a class="btn o pill" href="#servicios">Ver servicios</a></div>
+      <div class="hbtns"><a class="btn w pill" href="#servicios">Ver servicios</a></div>
       <div class="pick">
       <a href="#servicios"><small>01 · Para ti</small><strong>Diseño arquitectónico</strong><span>Tengo un lote o una idea de proyecto →</span></a>
       <a href="#servicios"><small>02 · Para ti</small><strong>Diseño interior</strong><span>Quiero transformar un espacio →</span></a>
@@ -547,7 +547,7 @@ body{-webkit-tap-highlight-color:transparent}
   </div>
 </footer>
 
-<a class="btn wa fab" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">WhatsApp</a>
+<a class="btn fab" href="https://www.instagram.com/arq.bykarenarce/" target="_blank" rel="noopener">Escríbeme</a>
 <div id="lb"><img alt=""></div>
 
 <script>
@@ -582,7 +582,7 @@ L.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
 const secs=[...L.querySelectorAll("a")].map(a=>[a,document.querySelector(a.getAttribute("href"))]);
 addEventListener("scroll",()=>{let c=null;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<140)c=a});secs.forEach(([a])=>a.classList.toggle("on",a===c))},{passive:true});
 const nv=document.querySelector(".nav");addEventListener("scroll",()=>nv.classList.toggle("scrolled",scrollY>40),{passive:true});
-L.insertAdjacentHTML("beforeend",'<div class="dsoc"><a href="https://instagram.com/arq.bykarenarce" target="_blank" rel="noopener">Instagram @arq.bykarenarce</a><a href="https://tiktok.com/@art.bykarenarce" target="_blank" rel="noopener">TikTok art.bykarenarce</a><a class="btn wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">Escribir por WhatsApp</a></div>');
+L.insertAdjacentHTML("beforeend",'<div class="dsoc"><a href="https://instagram.com/arq.bykarenarce" target="_blank" rel="noopener">Instagram @arq.bykarenarce</a><a href="https://tiktok.com/@art.bykarenarce" target="_blank" rel="noopener">TikTok art.bykarenarce</a><a class="btn" href="https://www.instagram.com/arq.bykarenarce/" target="_blank" rel="noopener">Escríbeme</a></div>');
 document.querySelectorAll("a.wa").forEach(a=>{a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`;a.target="_blank";a.rel="noopener"});
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll(".svc,.diff div,details,.warn,.flow2,section .wrap>h2").forEach(el=>{el.classList.add("rv");io.observe(el)})}
