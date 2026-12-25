@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c444c">
 <title>Arq By Karen Arce | Diseño arquitectónico y de interiores 100% remoto</title>
 <meta name="description" content="Diseño arquitectónico y diseño interior 100% remoto, a nivel nacional e internacional.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13 L16 51 M16 33 L31 14 M17 31 L32 51'/%3E%3Cpath d='M36 51 L46 13 L56 51 M39.5 38 L53 36.5'/%3E%3C/g%3E%3C/svg%3E">
@@ -233,6 +234,110 @@ h1 em{font-style:normal;color:var(--acc);font-weight:500}
  .pick a{padding:16px 20px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
  .pick strong{font-size:1.02rem}.pick span{font-size:.82rem}
 }
+
+/* ===== ESTILO HAVENLY (prioridad iPhone) ===== */
+:root{--bg:#f7f6f2}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.btn{border-radius:99px}
+.hbtns{align-self:flex-end;display:flex;gap:10px}
+.hbtns .pill{align-self:auto}
+.hero>img{animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.sum div::before{content:"✓";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--brand);font-size:.85rem;margin-bottom:10px}
+.dsoc{display:none}
+@media(prefers-reduced-motion:reduce){.hero>img{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+@media(max-width:640px){
+ section{padding:58px 0}
+ .wrap{padding:0 20px}
+ h2{font-size:1.85rem;letter-spacing:-.025em}
+ .wrap>.tag{justify-content:center}.wrap>.tag::after{display:none}
+ .wrap>h2,.wrap>.lead{text-align:center;margin-left:auto;margin-right:auto}
+
+ /* menú: pantalla completa */
+ .nav{padding-top:env(safe-area-inset-top)}
+ .nav .wrap{padding:0 20px}
+ .burger{display:grid;place-items:center;width:44px;height:44px;font-size:1.6rem;margin-right:-8px}
+ .links.open{display:flex;position:fixed;top:calc(var(--nav) + env(safe-area-inset-top));left:0;right:0;bottom:0;padding:18px 24px 120px;background:rgba(44,68,76,.97);overflow-y:auto;gap:0;text-transform:none;letter-spacing:0;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+ .links.open a{font-size:1.45rem;font-weight:400;padding:18px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.14);background:none!important;color:#fff!important}
+ .links.open .dsoc{display:flex;flex-direction:column;gap:14px;margin-top:28px;font-size:.95rem;color:#cfdde0}
+ .links.open .dsoc a{font-size:.95rem;padding:0;border:0}
+ .links.open .dsoc .btn{text-align:center;padding:15px;background:#fff!important;color:var(--ink)!important;font-size:1rem}
+
+ /* hero centrado */
+ .hero .wrap{padding-bottom:0}
+ .hero h1{text-align:center;font-size:clamp(2.2rem,11vw,3.3rem)}
+ .hero h1 span:nth-child(n){padding-left:0}
+ .hero .sub{text-align:center;margin:0 auto 22px;font-size:.95rem}
+ .hbtns{align-self:stretch;flex-direction:column;gap:10px;margin-bottom:34px}
+ .hbtns .btn{text-align:center;padding:15px 20px}
+ .pick{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:auto -20px 0;padding:24px 20px 30px;scrollbar-width:none}
+ .pick::-webkit-scrollbar{display:none}
+ .pick a{flex:0 0 82%;scroll-snap-align:center}
+
+ /* promesa 2x2 */
+ .sum .wrap{grid-template-columns:1fr 1fr;gap:0 16px}
+ .sum div{padding:26px 8px 22px 0}
+
+ /* servicios como tarjetas */
+ .svc,.svc.rev{padding:12px 12px 22px;border-radius:28px;gap:18px;margin-top:26px}
+ .svc .body{padding:0 8px}
+ .buy{flex-direction:column;align-items:stretch}
+ .buy .btn{text-align:center;padding:15px}
+
+ /* carruseles con deslizamiento */
+ .filters{flex-wrap:nowrap;overflow-x:auto;margin:22px -20px 22px;padding:0 20px;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .filters button{white-space:nowrap;border-radius:99px;padding:11px 20px}
+ .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+ .grid::-webkit-scrollbar{display:none}
+ .g{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center;border-radius:26px}
+ .diff{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:34px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+ .diff::-webkit-scrollbar{display:none}
+ .diff div{flex:0 0 80%;scroll-snap-align:center;min-height:250px;border-radius:26px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+ .diff i{font-size:2.6rem;font-weight:300;color:var(--acc);line-height:1}
+
+ /* proceso */
+ .marq{margin-top:26px}.pc{width:250px;padding:24px 22px}
+ .flow2{gap:34px;margin-top:34px}
+ .pay3 big{font-size:1.7rem}
+
+ /* faq como tarjetas */
+ .faq{margin-top:24px}
+ details{background:#fff;border:0!important;border-radius:18px;padding:18px 20px;margin-bottom:10px}
+ summary{font-size:1rem;min-height:30px;align-items:center}
+
+ /* barra inferior de WhatsApp */
+ .fab{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;padding:16px;font-size:1rem;border-radius:99px}
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ footer .wrap{flex-direction:column;text-align:center}
+}
+
+/* ===== HOME: imagen detrás del titular, descripción y botones debajo ===== */
+.hero{display:block;min-height:0;padding-top:0;background:var(--dark);border-radius:0;overflow:visible}
+.hero::after{display:none}
+.hero-img{position:relative;min-height:80vh;display:flex;align-items:center;padding:calc(var(--nav) + 40px) 0 56px;overflow:hidden;border-radius:0 0 36px 36px;background:linear-gradient(135deg,#2c444c,#3f6a74)}
+.hero-img>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;animation:kb 22s ease-in-out infinite alternate}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,38,45,.5) 0%,rgba(18,38,45,.2) 45%,rgba(18,38,45,.45) 100%),linear-gradient(90deg,rgba(18,38,45,.4),transparent 70%)}
+.hero .wrap{min-height:0;display:block;padding-top:0;padding-bottom:0;width:100%}
+.hero-img .wrap{position:relative;z-index:2}
+.hero-img h1{margin:0}
+.hero-info{padding:38px 0 44px}
+.hero-info .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.hero-info .sub{margin:0;max-width:520px;text-align:left;text-shadow:none;color:#dbe6e8}
+.hero-info .hbtns{align-self:auto;margin:0}
+.hero-info .pick{flex:0 0 100%;margin:14px 0 0;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:640px){
+ .hero-img{min-height:62svh;padding:calc(var(--nav) + env(safe-area-inset-top) + 28px) 0 40px;border-radius:0 0 28px 28px}
+ .hero-info{padding:28px 0 34px}
+ .hero-info .wrap{display:block}
+ .hero-info .sub{text-align:center;margin:0 auto 20px}
+ .hero-info .hbtns{margin-bottom:26px}
+ .hero-info .pick{margin:0 -20px;padding:4px 20px 6px}
+}
 </style>
 </head>
 <body>
@@ -254,15 +359,19 @@ h1 em{font-style:normal;color:var(--acc);font-weight:500}
 
 <!-- HERO -->
 <header class="hero" id="inicio">
-  <img src="images/hero.jpg" alt="" onerror="this.remove()">
-  <div class="wrap">
-    <h1><span>Diseño que se ve</span><span>bien <em>y se vive</em></span><span><em>bien</em></span></h1>
-    <p class="sub">Arquitectura y diseño interior 100% remoto, a nivel nacional e internacional. Proyectos personalizados, con planos, dimensiones y productos reales.</p>
-    <a class="btn w pill wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">Escríbeme</a>
-    <div class="pick">
+  <div class="hero-img">
+    <img src="images/hero.jpg" alt="" onerror="this.remove()">
+    <div class="wrap"><h1><span>Diseño que se ve</span><span>bien <em>y se vive</em></span><span><em>bien</em></span></h1></div>
+  </div>
+  <div class="hero-info">
+    <div class="wrap">
+      <p class="sub">Arquitectura y diseño interior 100% remoto, a nivel nacional e internacional. Proyectos personalizados, con planos, dimensiones y productos reales.</p>
+      <div class="hbtns"><a class="btn w pill wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">Escríbeme</a><a class="btn o pill" href="#servicios">Ver servicios</a></div>
+      <div class="pick">
       <a href="#servicios"><small>01 · Para ti</small><strong>Diseño arquitectónico</strong><span>Tengo un lote o una idea de proyecto →</span></a>
       <a href="#servicios"><small>02 · Para ti</small><strong>Diseño interior</strong><span>Quiero transformar un espacio →</span></a>
       <a href="#urbanismo"><small>03 · Empresas</small><strong>Urbanismo e institucional</strong><span>Entidades, constructoras y desarrolladores →</span></a>
+    </div>
     </div>
   </div>
 </header>
@@ -466,11 +575,17 @@ const lb=document.getElementById("lb");
 g.onclick=e=>{if(e.target.tagName==="IMG"){lb.firstElementChild.src=e.target.src;lb.classList.add("on")}};
 lb.onclick=()=>lb.classList.remove("on");
 const L=document.getElementById("links");
-document.getElementById("bg").onclick=()=>L.classList.toggle("open");
-L.querySelectorAll("a").forEach(a=>a.onclick=()=>L.classList.remove("open"));
+const bgb=document.getElementById("bg");
+function menu(o){L.classList.toggle("open",o);bgb.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":""}
+bgb.onclick=()=>menu(!L.classList.contains("open"));
+L.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
 const secs=[...L.querySelectorAll("a")].map(a=>[a,document.querySelector(a.getAttribute("href"))]);
 addEventListener("scroll",()=>{let c=null;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<140)c=a});secs.forEach(([a])=>a.classList.toggle("on",a===c))},{passive:true});
 const nv=document.querySelector(".nav");addEventListener("scroll",()=>nv.classList.toggle("scrolled",scrollY>40),{passive:true});
+L.insertAdjacentHTML("beforeend",'<div class="dsoc"><a href="https://instagram.com/arq.bykarenarce" target="_blank" rel="noopener">Instagram @arq.bykarenarce</a><a href="https://tiktok.com/@art.bykarenarce" target="_blank" rel="noopener">TikTok art.bykarenarce</a><a class="btn wa" data-msg="Hola Karen, quisiera información sobre tus servicios de diseño." href="#">Escribir por WhatsApp</a></div>');
+document.querySelectorAll("a.wa").forEach(a=>{a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`;a.target="_blank";a.rel="noopener"});
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".svc,.diff div,details,.warn,.flow2,section .wrap>h2").forEach(el=>{el.classList.add("rv");io.observe(el)})}
 const tk=document.getElementById("track");tk.innerHTML+=tk.innerHTML;
 document.getElementById("y").textContent=new Date().getFullYear();
 </script>
