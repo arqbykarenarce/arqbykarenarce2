@@ -221,6 +221,18 @@ h1 em{font-style:normal;color:var(--acc);font-weight:500}
 .links a.on{background:#fff;color:var(--ink)}
 .nav .soc a{transition:color .2s}.nav .soc a:hover{color:var(--acc)}
 @media(max-width:920px){.hero h1 span:nth-child(2){padding-left:4%}.hero h1 span:nth-child(3){padding-left:8%}.hero .sub{margin-left:0}.pill{align-self:flex-start;margin-bottom:8px}.links a{padding:12px 6px}}
+
+/* ===== HOME EN CELULAR: render arriba, panel azul abajo ===== */
+@media(max-width:640px){
+ .hero::after{background:linear-gradient(180deg,rgba(18,38,45,.55) 0%,rgba(18,38,45,.22) 40%,rgba(18,38,45,.5) 100%)}
+ .hero>img{object-position:60% center}
+ .hero .wrap{min-height:100svh;padding-bottom:0}
+ .hero h1,.hero .sub{text-shadow:0 2px 16px rgba(0,0,0,.45)}
+ .pill{margin-bottom:44px}
+ .pick{margin:auto -28px 0;padding:26px 28px 96px;gap:12px;background:rgba(44,68,76,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:28px 28px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+ .pick a{padding:16px 20px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+ .pick strong{font-size:1.02rem}.pick span{font-size:.82rem}
+}
 </style>
 </head>
 <body>
@@ -242,7 +254,7 @@ h1 em{font-style:normal;color:var(--acc);font-weight:500}
 
 <!-- HERO -->
 <header class="hero" id="inicio">
-  <img src="7.png" alt="" onerror="this.remove()">
+  <img src="images/hero.jpg" alt="" onerror="this.remove()">
   <div class="wrap">
     <h1><span>Diseño que se ve</span><span>bien <em>y se vive</em></span><span><em>bien</em></span></h1>
     <p class="sub">Arquitectura y diseño interior 100% remoto, a nivel nacional e internacional. Proyectos personalizados, con planos, dimensiones y productos reales.</p>
