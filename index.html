@@ -183,8 +183,8 @@ h1 em{font-style:normal;color:var(--acc);font-weight:500}
 .warn{background:#fff;border:1px solid var(--line)}
 /* proceso: carrusel */
 .marq{overflow:hidden;margin-top:34px;padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:20px;width:max-content;animation:slide 45s linear infinite}
-.marq:hover .track{animation-play-state:paused}
+.track{display:flex;gap:20px;width:max-content;animation:slide 26s linear infinite}
+@media(hover:hover){.marq:hover .track{animation-play-state:paused}}
 @keyframes slide{to{transform:translateX(calc(-50% - 10px))}}
 .pc{width:300px;flex:none;padding:28px 26px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);transition:transform .3s,background .3s,border-color .3s}
 .pc:hover{transform:translateY(-10px);background:rgba(255,255,255,.14);border-color:var(--acc)}
@@ -361,6 +361,27 @@ body.past .fab{transform:none}
 @media(max-width:920px){.sum div:nth-child(2n+1){border-left:0}.sum div{padding:28px 14px}.sum div:nth-child(n+3){border-top:1px solid rgba(22,36,42,.15)}}
 @media(max-width:640px){.hero-info .hbtns{margin-bottom:12px}.hero-info .pick{padding-top:0}}
 @media(prefers-reduced-motion:reduce){.sum.cs div{opacity:1;transform:none;transition:none}}
+
+/* ===== Características: despliegue al bajar ===== */
+.feat{background:linear-gradient(135deg,#9cc4cc,#6fa3ae);color:var(--ink)}
+.feat .st{padding:calc(var(--nav) + 40px) 0 56px}
+.feat .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;width:100%}
+.feat h2{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:300;letter-spacing:-.03em}
+.rows{list-style:none}
+.frow{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:20px 0;border-top:1px solid rgba(22,36,42,.2)}
+.frow:first-child{border-top:0}
+.fi{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;color:var(--brand);box-shadow:0 8px 20px rgba(22,36,42,.14)}
+.fi svg{width:27px;height:27px}
+.frow b{display:block;font-size:1.25rem;font-weight:500;line-height:1.25}
+.frow .d{font-size:.93rem;color:rgba(22,36,42,.78)}
+.feat.sc{height:300vh}
+.feat.sc .st{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:var(--nav) 0 0}
+.feat.sc .frow{opacity:0;transform:translateY(26px);max-height:0;padding-top:0;padding-bottom:0;overflow:hidden;border-top-color:transparent;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1),max-height .55s ease,padding .55s ease,border-color .4s}
+.feat.sc .frow.on{opacity:1;transform:none;max-height:170px;padding-top:20px;padding-bottom:20px;border-top-color:rgba(22,36,42,.2)}
+.feat.sc .frow:first-child.on{border-top-color:transparent}
+.track{animation-duration:26s}
+@media(max-width:920px){.feat .wrap{grid-template-columns:1fr;gap:22px;text-align:left}.feat h2{text-align:center}}
+@media(max-width:640px){.track{animation-duration:13s}.frow b{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -400,14 +421,7 @@ body.past .fab{transform:none}
 </header>
 
 <!-- RESUMEN -->
-<div class="sum">
-  <div class="wrap">
-    <div><b>100% remoto</b>Reuniones, revisiones y entrega digitales.</div>
-    <div><b>7 a 15 días hábiles</b>Según el alcance del proyecto.</div>
-    <div><b>Entregable completo</b>Planos, renders y lista de compras.</div>
-    <div><b>Acompañamiento</b>Asesoría durante todo el proceso.</div>
-  </div>
-</div>
+<div class="feat" id="feat"><div class="st"><div class="wrap"><h2>Características</h2><ul class="rows"><li class="frow"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg></span><div><b>100% remoto</b><span class="d">Reuniones, revisiones y entrega digitales.</span></div></li><li class="frow"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><b>7 a 15 días hábiles</b><span class="d">Según el alcance del proyecto.</span></div></li><li class="frow"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><div><b>Entregable completo</b><span class="d">Planos, renders y lista de compras.</span></div></li><li class="frow"><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Acompañamiento</b><span class="d">Asesoría durante todo el proceso.</span></div></li></ul></div></div></div>
 
 <!-- SERVICIOS -->
 <section id="servicios">
@@ -576,7 +590,7 @@ body.past .fab{transform:none}
 <script>
 /* ===== EDITA TUS PROYECTOS =====  cat: vivienda | interior | comercial | urbanismo */
 const PROYECTOS=[
- {img:"11.png",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
+ {img:"images/proyecto-01.jpg",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
  {img:"images/proyecto-02.jpg",title:"Casa Solar",sub:"Vivienda · Cali",cat:"vivienda"},
  {img:"images/proyecto-03.jpg",title:"Proyecto Barú",sub:"Vivienda · Boyacá",cat:"vivienda"},
  {img:"images/proyecto-04.jpg",title:"Reforma de fachada",sub:"Antes y después",cat:"vivienda"},
@@ -610,10 +624,10 @@ document.querySelectorAll("a.wa").forEach(a=>{a.href=`https://wa.me/${WA}?text=$
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll(".svc,.diff div,details,.warn,.flow2,section .wrap>h2").forEach(el=>{el.classList.add("rv");io.observe(el)})}
 const tk=document.getElementById("track");tk.innerHTML+=tk.innerHTML;
-const ic=['<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>','<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'];
-const sm=document.querySelector(".sum");
-sm.querySelectorAll(".wrap>div").forEach((d,i)=>d.insertAdjacentHTML("afterbegin",`<span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]||ic[2]}</svg></span>`));
-if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sm.classList.add("cs");new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){sm.classList.add("in");o.disconnect()}}),{threshold:.35}).observe(sm)}
+const ft=document.getElementById("feat"),fr=[...ft.querySelectorAll(".frow")];
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){ft.classList.add("sc");
+function fp(){const r=ft.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));fr.forEach((x,i)=>x.classList.toggle("on",t>.05+i*.17))}
+addEventListener("scroll",fp,{passive:true});addEventListener("resize",fp);fp()}
 const hh=document.getElementById("inicio");
 function chk(){document.body.classList.toggle("past",hh.getBoundingClientRect().bottom<120)}
 addEventListener("scroll",chk,{passive:true});chk();
