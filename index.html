@@ -338,6 +338,29 @@ body{-webkit-tap-highlight-color:transparent}
  .hero-info .hbtns{margin-bottom:26px}
  .hero-info .pick{margin:0 -20px;padding:4px 20px 6px}
 }
+
+/* ===== Escríbeme solo tras el home / espacios / cinta de características ===== */
+.fab,.nav .right>a.btn{opacity:0;pointer-events:none;transition:opacity .35s,transform .35s,background .2s}
+.fab{transform:translateY(24px)}
+body.past .fab,body.past .nav .right>a.btn{opacity:1;pointer-events:auto}
+body.past .fab{transform:none}
+.hero-info .wrap{gap:14px 40px}
+.hero-info .pick{margin-top:0}
+.sum{background:linear-gradient(135deg,#9cc4cc,#6fa3ae);border:0;color:var(--ink)}
+.sum .wrap{gap:0}
+.sum div{position:relative;padding:40px 26px;border-left:1px solid rgba(22,36,42,.15);color:rgba(22,36,42,.78);font-size:.9rem}
+.sum div:first-child{border-left:0}
+.sum div::before{content:none}
+.sum b{font-size:1.2rem;font-weight:500;color:var(--ink);margin-bottom:4px}
+.sum .si{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--brand);margin-bottom:16px;box-shadow:0 8px 20px rgba(22,36,42,.14);transition:transform .3s,background .3s,color .3s}
+.sum .si svg{width:26px;height:26px}
+.sum div:hover .si{background:var(--dark);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.sum.cs div{opacity:0;transform:translateY(38px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.sum.cs.in div{opacity:1;transform:none}
+.sum.cs.in div:nth-child(2){transition-delay:.18s}.sum.cs.in div:nth-child(3){transition-delay:.36s}.sum.cs.in div:nth-child(4){transition-delay:.54s}
+@media(max-width:920px){.sum div:nth-child(2n+1){border-left:0}.sum div{padding:28px 14px}.sum div:nth-child(n+3){border-top:1px solid rgba(22,36,42,.15)}}
+@media(max-width:640px){.hero-info .hbtns{margin-bottom:12px}.hero-info .pick{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.sum.cs div{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -541,7 +564,7 @@ body{-webkit-tap-highlight-color:transparent}
 
 <footer>
   <div class="wrap">
-    <img src="images/BYKARENARCE_azul.png" alt="Arquitectura By Karen Arce">
+    <img src="BYKARENARCE.png" alt="Arquitectura By Karen Arce">
     <div>Instagram <a href="https://instagram.com/arq.bykarenarce" target="_blank" rel="noopener">@arq.bykarenarce</a> · TikTok <a href="https://tiktok.com/@art.bykarenarce" target="_blank" rel="noopener">art.bykarenarce</a></div>
     <div>© <span id="y"></span> Arq By Karen Arce</div>
   </div>
@@ -553,7 +576,7 @@ body{-webkit-tap-highlight-color:transparent}
 <script>
 /* ===== EDITA TUS PROYECTOS =====  cat: vivienda | interior | comercial | urbanismo */
 const PROYECTOS=[
- {img:"images/proyecto-01.jpg",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
+ {img:"11.png",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
  {img:"images/proyecto-02.jpg",title:"Casa Solar",sub:"Vivienda · Cali",cat:"vivienda"},
  {img:"images/proyecto-03.jpg",title:"Proyecto Barú",sub:"Vivienda · Boyacá",cat:"vivienda"},
  {img:"images/proyecto-04.jpg",title:"Reforma de fachada",sub:"Antes y después",cat:"vivienda"},
@@ -587,6 +610,13 @@ document.querySelectorAll("a.wa").forEach(a=>{a.href=`https://wa.me/${WA}?text=$
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll(".svc,.diff div,details,.warn,.flow2,section .wrap>h2").forEach(el=>{el.classList.add("rv");io.observe(el)})}
 const tk=document.getElementById("track");tk.innerHTML+=tk.innerHTML;
+const ic=['<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/>','<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>','<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/>','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'];
+const sm=document.querySelector(".sum");
+sm.querySelectorAll(".wrap>div").forEach((d,i)=>d.insertAdjacentHTML("afterbegin",`<span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]||ic[2]}</svg></span>`));
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){sm.classList.add("cs");new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){sm.classList.add("in");o.disconnect()}}),{threshold:.35}).observe(sm)}
+const hh=document.getElementById("inicio");
+function chk(){document.body.classList.toggle("past",hh.getBoundingClientRect().bottom<120)}
+addEventListener("scroll",chk,{passive:true});chk();
 document.getElementById("y").textContent=new Date().getFullYear();
 </script>
 </body>
