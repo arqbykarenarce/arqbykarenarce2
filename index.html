@@ -412,7 +412,7 @@ body.past .fab{transform:none}
   /* ===== GALERÍA HORIZONTAL 16:9 ===== */
 .g{aspect-ratio:16/9}
 @media(max-width:640px){
- .grid{grid-auto-columns:78%}
+ .grid{grid-template-columns:none;grid-auto-columns:78%}
  .g{aspect-ratio:16/9}
 }
  /* ===== CARACTERÍSTICAS: título arriba en celular ===== */
@@ -420,6 +420,8 @@ body.past .fab{transform:none}
  .feat.sc .st{align-items:flex-start;padding-top:calc(var(--nav) + 24px)}
  .feat .wrap{align-content:start}
 }
+ .filters button{color:var(--ink)}
+.filters button.on{color:#fff}
 </style>
 </head>
 <body>
