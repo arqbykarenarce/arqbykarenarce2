@@ -464,7 +464,7 @@ body.past .fab{transform:none}
     <p class="lead">Diseñar para construir, no solo para imaginar: cada propuesta parte de tus necesidades y del lugar, y llega con información que puedes cotizar y llevar a obra.</p>
 
     <div class="svc">
-      <div class="ph"><img src="images/servicio-interior.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph"><img src="interior-baru.png" alt="" onerror="this.remove()"></div>
       <div class="body">
         <h3>Diseño interior</h3>
         <p>Se contrata por espacio: sala, habitación, cocina, baño, estudio, terraza u otro. Para varios espacios o vivienda integral, cotización personalizada.</p>
@@ -480,7 +480,7 @@ body.past .fab{transform:none}
     </div>
 
     <div class="svc rev">
-      <div class="ph"><img src="images/servicio-arquitectonico.jpg" alt="" onerror="this.remove()"></div>
+      <div class="ph"><img src="PALERMO.png" alt="" onerror="this.remove()"></div>
       <div class="body">
         <h3>Diseño arquitectónico</h3>
         <p>Para quien tiene un lote, una propiedad o una idea y necesita la mejor solución posible: vivienda, proyectos comerciales y otras tipologías.</p>
@@ -558,11 +558,11 @@ body.past .fab{transform:none}
     <p class="tag"><b>05</b> Sobre mí</p>
     <h2>Karen Arce, arquitecta</h2>
     <div class="bio">
-      <div class="ph thumb"><img src="images/karen.jpg" alt="Karen Arce, arquitecta" onerror="this.remove()"></div>
+      <div class="ph thumb"><img src="/karen.jpg" alt="Karen Arce, arquitecta" onerror="this.remove()"></div>
       <div class="bt">
         <p>Soy colombiana, oriunda de un pequeño pueblo del Meta. Tengo 28 años y formación lasallista en Arquitectura. Encontré en el diseño y en el arte una vocación y una responsabilidad: crear espacios que funcionen, que se vean bien y que se sientan propios.</p>
         <p>Cada proyecto es personalizado y lo acompaño de principio a fin.</p>
-        <img class="sign" src="images/FIRMA_KA__2025.png" alt="Firma de Karen Arce" onerror="this.remove()">
+        <img class="sign" src="/FIRMA_KA__2025.png" alt="Firma de Karen Arce" onerror="this.remove()">
       </div>
     </div>
   </div>
@@ -583,7 +583,7 @@ body.past .fab{transform:none}
       </ul>
       <a class="btn w wa" data-msg="Hola Karen, represento a una entidad/empresa y quisiera información sobre proyectos de urbanismo e institucionales." href="#">Escribirme</a>
     </div>
-    <div class="ph"><img src="images/urbanismo.jpg" alt="" onerror="this.remove()"></div>
+    <div class="ph"><img src="/urbanismo.jpg" alt="" onerror="this.remove()"></div>
   </div>
 </section>
 
@@ -625,18 +625,18 @@ body.past .fab{transform:none}
 <script>
 /* ===== EDITA TUS PROYECTOS =====  cat: vivienda | interior | comercial | urbanismo */
 const PROYECTOS=[
- {img:"images/proyecto-01.jpg",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
- {img:"images/proyecto-02.jpg",title:"Casa Solar",sub:"Vivienda · Cali",cat:"vivienda"},
- {img:"images/proyecto-03.jpg",title:"Proyecto Barú",sub:"Vivienda · Boyacá",cat:"vivienda"},
- {img:"images/proyecto-04.jpg",title:"Reforma de fachada",sub:"Antes y después",cat:"vivienda"},
- {img:"images/proyecto-05.jpg",title:"Home Office",sub:"Interior residencial",cat:"interior"},
- {img:"images/proyecto-06.jpg",title:"Cocina",sub:"Interior residencial",cat:"interior"},
- {img:"images/proyecto-07.jpg",title:"Baño",sub:"Interior residencial",cat:"interior"},
- {img:"images/proyecto-08.jpg",title:"Oficina con lista de compras",sub:"Interior comercial",cat:"comercial"},
- {img:"images/proyecto-09.jpg",title:"Oficina Pixel",sub:"Interior comercial",cat:"comercial"},
- {img:"images/proyecto-10.jpg",title:"Restaurante Pandora",sub:"Interior comercial",cat:"comercial"},
- {img:"images/proyecto-11.jpg",title:"Ruta Cacaotera",sub:"Urbanismo · Arauca",cat:"urbanismo"},
- {img:"images/proyecto-12.jpg",title:"Cristo Rey",sub:"Urbanismo · Villavicencio",cat:"urbanismo"}
+ {img:"/proyecto-01.jpg",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
+ {img:"/proyecto-02.jpg",title:"Casa Solar",sub:"Vivienda · Cali",cat:"vivienda"},
+ {img:"/proyecto-03.jpg",title:"Proyecto Barú",sub:"Vivienda · Boyacá",cat:"vivienda"},
+ {img:"/proyecto-04.jpg",title:"Reforma de fachada",sub:"Antes y después",cat:"vivienda"},
+ {img:"/proyecto-05.jpg",title:"Home Office",sub:"Interior residencial",cat:"interior"},
+ {img:"/proyecto-06.jpg",title:"Cocina",sub:"Interior residencial",cat:"interior"},
+ {img:"/proyecto-07.jpg",title:"Baño",sub:"Interior residencial",cat:"interior"},
+ {img:"/proyecto-08.jpg",title:"Oficina con lista de compras",sub:"Interior comercial",cat:"comercial"},
+ {img:"/proyecto-09.jpg",title:"Oficina Pixel",sub:"Interior comercial",cat:"comercial"},
+ {img:"/proyecto-10.jpg",title:"Restaurante Pandora",sub:"Interior comercial",cat:"comercial"},
+ {img:"/proyecto-11.jpg",title:"Ruta Cacaotera",sub:"Urbanismo · Arauca",cat:"urbanismo"},
+ {img:"/proyecto-12.jpg",title:"Cristo Rey",sub:"Urbanismo · Villavicencio",cat:"urbanismo"}
 ];
 const WA="573244733213",g=document.getElementById("gallery");
 function render(f){g.innerHTML=PROYECTOS.filter(p=>f==="all"||p.cat===f).map(p=>`<figure class="g"><div class="ph"><img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.remove()"></div><figcaption><h4>${p.title}</h4><span>${p.sub}</span></figcaption></figure>`).join("")}
