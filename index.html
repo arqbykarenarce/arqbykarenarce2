@@ -456,6 +456,13 @@ body.past .fab{transform:none}
 .about2 .bt p{font-size:1rem;line-height:1.7;max-width:none}
 .about2 .sign{height:72px}
 @media(max-width:640px){.about2 .bio{gap:16px;align-items:flex-start}.about2 .thumb{flex:0 0 42%;border-radius:16px}.about2 .bt p{font-size:.82rem;line-height:1.55}.about2 .sign{height:54px}}
+/* ===== VISOR: X arriba a la derecha, título, descripción y "Foto # de #" ===== */
+#lb{align-items:stretch;justify-content:flex-start;gap:10px}
+.lbx{align-self:flex-end}
+.lbhead{color:#fff;padding:0 4px}
+.lbhead h3{font-size:1.35rem;font-weight:500;line-height:1.2}
+.lbhead p{font-size:.88rem;line-height:1.55;color:#b9c9cd;margin-top:6px;max-height:6.5em;overflow-y:auto}
+.lbc{text-align:center;font-size:.85rem;color:#c3d1d4;min-height:1.2em}
 </style>
 </head>
 <body>
@@ -662,8 +669,10 @@ body.past .fab{transform:none}
 
 <a class="btn fab" href="https://www.instagram.com/arq.bykarenarce/" target="_blank" rel="noopener">Escríbeme</a>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Galería del proyecto">
-  <div class="lbtop"><div><b id="lbt"></b><span id="lbc"></span></div><button class="lbx" id="lbx" aria-label="Cerrar">✕</button></div>
+  <button class="lbx" id="lbx" aria-label="Cerrar">✕</button>
+  <div class="lbhead"><h3 id="lbt"></h3><p id="lbd"></p></div>
   <div class="lbm"><button class="lbn" id="lbprev" aria-label="Foto anterior">‹</button><img id="lbimg" alt=""><button class="lbn" id="lbnext" aria-label="Foto siguiente">›</button></div>
+  <div class="lbc" id="lbc"></div>
   <div class="lbth" id="lbth"></div>
   <button class="btn w lbproj" id="lbproj">Siguiente proyecto →</button>
 </div>
@@ -672,7 +681,7 @@ body.past .fab{transform:none}
 /* ===== EDITA TUS PROYECTOS =====  cat: vivienda | interior | comercial | urbanismo */
 const PROYECTOS=[
  {img:"/proyecto-01.jpg",title:"Casa Raíz",sub:"Vivienda · La Guajira",cat:"vivienda"},
- {imgs:["5.png","8.png","10.png"],title:"Terraza",sub:"Interior",cat:"interior"},
+ {imgs:["5.png","8.png","10.png"],title:"Terraza",sub:"Interior",cat:"interior",desc:"Pérgola en madera con iluminación LED y mobiliario a medida. Incluye moodboard de materiales, render y corte longitudinal con medidas."},
  {img:"/proyecto-02.jpg",title:"Casa Solar",sub:"Vivienda · Cali",cat:"vivienda"},
  {img:"/proyecto-03.jpg",title:"Proyecto Barú",sub:"Vivienda · Boyacá",cat:"vivienda"},
  {img:"/proyecto-04.jpg",title:"Reforma de fachada",sub:"Antes y después",cat:"vivienda"},
@@ -698,9 +707,9 @@ function render(f){
 render("all");
 document.getElementById("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));render(b.dataset.f)};
 document.querySelectorAll("a.wa").forEach(a=>{a.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.dataset.msg)}`;a.target="_blank";a.rel="noopener"});
-const lb=document.getElementById("lb"),$img=document.getElementById("lbimg"),$t=document.getElementById("lbt"),$c=document.getElementById("lbc"),$th=document.getElementById("lbth");
+const lb=document.getElementById("lb"),$img=document.getElementById("lbimg"),$t=document.getElementById("lbt"),$c=document.getElementById("lbc"),$d=document.getElementById("lbd"),$th=document.getElementById("lbth");
 function show(){const p=cur[pi],im=imgsOf(p),n=im.length;ii=(ii+n)%n;
-  $img.src=im[ii];$img.alt=p.title;$t.textContent=p.title+" · "+p.sub;$c.textContent=n>1?`Foto ${ii+1} de ${n}`:"";
+  $img.src=im[ii];$img.alt=p.title;$t.textContent=p.title;$d.textContent=p.desc||"";$d.style.display=p.desc?"":"none";$c.textContent=n>1?`Foto ${ii+1} de ${n}`:"";
   $th.innerHTML=im.map((u,k)=>`<button data-k="${k}" class="${k===ii?"on":""}" aria-label="Foto ${k+1}"><img src="${u}" alt=""></button>`).join("");
   $th.style.display=n>1?"":"none";
   document.getElementById("lbprev").style.display=document.getElementById("lbnext").style.display=n>1?"":"none";
