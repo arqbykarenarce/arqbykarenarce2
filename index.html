@@ -463,6 +463,20 @@ body.past .fab{transform:none}
 .lbhead h3{font-size:1.35rem;font-weight:500;line-height:1.2}
 .lbhead p{font-size:.88rem;line-height:1.55;color:#b9c9cd;margin-top:6px;max-height:6.5em;overflow-y:auto}
 .lbc{text-align:center;font-size:.85rem;color:#c3d1d4;min-height:1.2em}
+ /* ===== MENÚ DEL CELULAR: panel claro con scrim, estilo editorial ===== */
+.nav,.nav.scrolled{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(36,60,68,.5);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);transition:background .3s}
+.nav.scrolled::before{background:rgba(36,60,68,.82)}
+body:has(.links.open)::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(14,26,31,.5)}
+@media(max-width:920px){
+ .burger{border:1px solid rgba(255,255,255,.45);border-radius:50%;width:44px;height:44px;margin-right:0}
+ .links.open{top:calc(var(--nav) + env(safe-area-inset-top));bottom:auto;max-height:calc(100svh - var(--nav) - env(safe-area-inset-top) - 20px);padding:4px 24px 26px;background:#fafaf8;border-radius:0 0 26px 26px;box-shadow:0 24px 50px rgba(14,26,31,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .links.open a{font-size:.95rem!important;font-weight:400!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)!important;padding:20px 0!important;border-bottom:1px solid var(--line)!important;background:none!important;border-radius:0!important;transform:none!important}
+ .links.open a.on{color:var(--brand)!important}
+ .links.open .dsoc{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:0;padding-top:20px}
+ .links.open .dsoc a{font-size:.9rem!important;letter-spacing:.02em;text-transform:none;color:var(--mut)!important;padding:0!important;border:0!important}
+ .links.open .dsoc .btn{flex:0 0 100%;order:3;margin-top:14px;text-align:center;padding:15px!important;background:var(--brand)!important;color:#fff!important;border-radius:99px!important;font-size:.82rem!important;letter-spacing:.14em;text-transform:uppercase}
+}
 </style>
 </head>
 <body>
@@ -608,9 +622,10 @@ body.past .fab{transform:none}
     <div class="bio">
       <div class="ph thumb"><img src="karen.png" alt="Karen Arce, arquitecta" onerror="this.remove()"></div>
       <div class="bt">
-        <p>Soy colombiana, oriunda de un pequeño pueblo del Meta. Tengo 28 años y formación lasallista en Arquitectura. Encontré en el diseño y en el arte una vocación y una responsabilidad: crear espacios que funcionen, que se vean bien y que se sientan propios.</p>
-        <p>Cada proyecto es personalizado y lo acompaño de principio a fin.</p>
-        <img class="sign" src="/FIRMA_KA__2025.png" alt="Firma de Karen Arce" onerror="this.remove()">
+        <p>Soy colombiana, tengo 28 años y formación lasallista en Arquitectura, certificada en REVIT. En el diseño y el arte encontré mi vocación: crear espacios que funcionen, se vean bien y se sientan propios.
+Mi trabajo empieza por escuchar, un moodboard con muchas ideas y referencias visuales y un modelado 3D que va tomando forma con materiales y mobiliario real, convierto lo que necesitas e imaginas en una propuesta que puedes ver y ajustar antes de ejecutarla.
+Cada proyecto es personalizado y te acompaño de principio a fin en la dirección de tu diseño.</p>
+        <img class="sign" src="FIRMA.png" alt="Firma de Karen Arce" onerror="this.remove()">
       </div>
     </div>
   </div>
@@ -737,6 +752,7 @@ const bgb=document.getElementById("bg");
 function menu(o){L.classList.toggle("open",o);bgb.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":""}
 bgb.onclick=()=>menu(!L.classList.contains("open"));
 L.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+document.addEventListener("click",e=>{if(L.classList.contains("open")&&!e.target.closest(".nav"))menu(false)});
 const secs=[...L.querySelectorAll("a")].map(a=>[a,document.querySelector(a.getAttribute("href"))]);
 addEventListener("scroll",()=>{let c=null;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<140)c=a});secs.forEach(([a])=>a.classList.toggle("on",a===c))},{passive:true});
 const nv=document.querySelector(".nav");addEventListener("scroll",()=>nv.classList.toggle("scrolled",scrollY>40),{passive:true});
