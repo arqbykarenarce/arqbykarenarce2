@@ -477,6 +477,14 @@ body:has(.links.open)::after{content:"";position:fixed;inset:0;z-index:55;backgr
  .links.open .dsoc a{font-size:.9rem!important;letter-spacing:.02em;text-transform:none;color:var(--mut)!important;padding:0!important;border:0!important}
  .links.open .dsoc .btn{flex:0 0 100%;order:3;margin-top:14px;text-align:center;padding:15px!important;background:var(--brand)!important;color:#fff!important;border-radius:99px!important;font-size:.82rem!important;letter-spacing:.14em;text-transform:uppercase}
 }
+/* ===== PERFIL: foto a la altura del texto y firma centrada ===== */
+.about2 h2{text-align:center}
+.about2 .bio{align-items:stretch}
+.about2 .thumb{aspect-ratio:auto}
+.about2 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about2 .bt p{margin:0}
+.about2 .sign{display:block;width:auto;max-width:80%;height:170px;object-fit:contain;margin:28px auto 0}
+@media(max-width:640px){.about2 .bio{align-items:stretch}.about2 .sign{height:120px;margin-top:22px}}
 </style>
 </head>
 <body>
@@ -618,16 +626,16 @@ body:has(.links.open)::after{content:"";position:fixed;inset:0;z-index:55;backgr
 <section id="sobre-mi">
   <div class="wrap about2">
     <p class="tag"><b>05</b> Sobre mí</p>
-    <h2>Karen Arce, arquitecta</h2>
+    <h2>ARQ. KAREN ARCE</h2>
     <div class="bio">
       <div class="ph thumb"><img src="karen.png" alt="Karen Arce, arquitecta" onerror="this.remove()"></div>
       <div class="bt">
         <p>Soy colombiana, tengo 28 años y formación lasallista en Arquitectura, certificada en REVIT. En el diseño y el arte encontré mi vocación: crear espacios que funcionen, se vean bien y se sientan propios.
 Mi trabajo empieza por escuchar, un moodboard con muchas ideas y referencias visuales y un modelado 3D que va tomando forma con materiales y mobiliario real, convierto lo que necesitas e imaginas en una propuesta que puedes ver y ajustar antes de ejecutarla.
 Cada proyecto es personalizado y te acompaño de principio a fin en la dirección de tu diseño.</p>
-        <img class="sign" src="FIRMA.png" alt="Firma de Karen Arce" onerror="this.remove()">
       </div>
     </div>
+    <img class="sign" src="FIRMA.png" alt="Firma de Karen Arce" onerror="this.remove()">
   </div>
 </section>
 
